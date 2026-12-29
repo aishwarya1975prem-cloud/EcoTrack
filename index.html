@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EcoTrack helps you track your carbon footprint and make sustainable everyday choices.">
+    <title>EcoTrack - Smart Sustainability Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header" id="home">
+        <h1>🌿 EcoTrack</h1>
+        <p>Track Your Impact. Protect Our Planet.</p>
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#calculator">Calculator</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#goal">Monthly Goal</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#challenges">Challenges</a>
+            <a href="#tips">Eco Tips</a>
+            <a href="#history">History</a>
+            <a href="#report">Report</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="tagline">YOUR PERSONAL SUSTAINABILITY ASSISTANT</p>
+            <h2>Make Every Day a Greener Day 🌎</h2>
+            <p>Understand your carbon footprint and discover simple ways to protect the environment.</p>
+            <a href="#calculator" class="start-btn">Calculate My Impact</a>
+        </section>
+
+        <section id="calculator">
+            <h2>🌱 Carbon Footprint Calculator</h2>
+            <p>Enter your daily travel and electricity usage to estimate your carbon emissions.</p>
+            <form id="carbonForm">
+                <fieldset>
+                    <legend>🚗 Travel Information</legend>
+                    <label for="travelMode">Select Travel Mode</label>
+                    <select id="travelMode" required>
+                        <option value="">Choose transport</option>
+                        <option value="Car">Car</option>
+                        <option value="Bike">Motorbike</option>
+                        <option value="Bus">Bus</option>
+                        <option value="Train">Train</option>
+                        <option value="Electric Vehicle">Electric Vehicle</option>
+                        <option value="Walking">Walking</option>
+                        <option value="Cycling">Cycling</option>
+                    </select>
+                    <label for="distance">Daily Travel Distance (KM)</label>
+                    <input type="number" id="distance" min="0" max="1000" step="0.1" placeholder="Enter distance in km" required>
+                </fieldset>
+                <fieldset>
+                    <legend>⚡ Electricity Information</legend>
+                    <label for="electricity">Daily Electricity Consumption (kWh)</label>
+                    <input type="number" id="electricity" min="0" max="10000" step="0.1" placeholder="Enter electricity units" required>
+                </fieldset>
+                <button type="submit">Calculate Carbon Footprint</button>
+                <button type="reset" id="resetBtn" class="secondary-btn">Reset</button>
+            </form>
+        </section>
+
+        <section id="dashboard">
+            <h2>📊 Your Environmental Dashboard</h2>
+            <p>Here is your estimated daily environmental impact.</p>
+            <div class="dashboard-container">
+                <article class="dashboard-card"><h3>🚗 Travel Emissions</h3><output id="travelResult">0 kg CO₂</output></article>
+                <article class="dashboard-card"><h3>⚡ Electricity Emissions</h3><output id="electricityResult">0 kg CO₂</output></article>
+                <article class="dashboard-card"><h3>🌍 Total Carbon Footprint</h3><output id="totalResult">0 kg CO₂</output></article>
+                <article class="dashboard-card"><h3>📅 Monthly Estimate</h3><output id="monthlyResult">0 kg CO₂</output></article>
+                <article class="dashboard-card"><h3>📆 Yearly Estimate</h3><output id="yearlyResult">0 kg CO₂</output></article>
+            </div>
+            <div class="impact-box">
+                <h3>Your Carbon Impact Level</h3>
+                <meter id="impactMeter" min="0" max="50" low="10" high="25" optimum="0" value="0"></meter>
+                <p id="impactMessage">Calculate your footprint to see your impact.</p>
+            </div>
+            <div class="progress-box">
+                <h3>🌱 Eco Progress Tracker</h3>
+                <progress id="ecoProgress" value="0" max="100"></progress>
+                <p id="progressText">0% progress</p>
+            </div>
+        </section>
+
+        <!-- FEATURE 1: MONTHLY CARBON GOAL -->
+        <section id="goal">
+            <h2>🎯 Monthly Carbon Goal Tracker</h2>
+            <p>Set a monthly emissions target and track your estimated progress.</p>
+            <div class="goal-card">
+                <form id="goalForm" class="goal-form">
+                    <label for="monthlyGoalInput">Your monthly carbon target (kg CO₂)</label>
+                    <div class="goal-input-row">
+                        <input type="number" id="monthlyGoalInput" min="1" max="1000000" step="0.1" placeholder="Example: 300" required>
+                        <button type="submit">Save Goal</button>
+                    </div>
+                </form>
+                <div class="goal-stats">
+                    <div><span>Estimated monthly emissions</span><strong id="goalCurrent">0 kg CO₂</strong></div>
+                    <div><span>Your monthly target</span><strong id="goalTarget">300 kg CO₂</strong></div>
+                    <div><span>Estimated remaining allowance</span><strong id="goalRemaining">300 kg CO₂</strong></div>
+                </div>
+                <div class="goal-progress-track"><div id="goalProgressBar" class="goal-progress-fill"></div></div>
+                <p id="goalProgressText" aria-live="polite">Enter a calculation and set a target to track your goal.</p>
+            </div>
+        </section>
+
+        <section id="analytics">
+            <h2>📈 Weekly Carbon Analytics</h2>
+            <p>Monitor your recent carbon emissions.</p>
+            <div class="analytics-card">
+                <h3>Last 7 Days - Carbon Emissions</h3>
+                <canvas id="weeklyChart" role="img" aria-label="Bar chart showing estimated carbon emissions for the last seven days"></canvas>
+                <p id="analyticsMessage" aria-live="polite">Complete your first calculation to view analytics.</p>
+            </div>
+        </section>
+
+        <section id="challenges">
+            <h2>🏆 Eco Challenges</h2>
+            <p>Complete green activities and earn reward points!</p>
+            <div class="points-card">
+                <h3>🌟 Your Eco Points</h3>
+                <output id="ecoPoints">0</output>
+                <p>Total Points Earned</p>
+            </div>
+            <div class="challenges-container">
+                <article class="challenge-card"><h3>🚲 Green Travel</h3><p>Walk or cycle instead of using a motor vehicle.</p><button type="button" class="complete-challenge" data-points="10" data-id="travel">Complete Challenge (+10)</button></article>
+                <article class="challenge-card"><h3>💡 Save Electricity</h3><p>Switch off unnecessary lights and fans.</p><button type="button" class="complete-challenge" data-points="10" data-id="electricity">Complete Challenge (+10)</button></article>
+                <article class="challenge-card"><h3>♻️ Reduce Plastic</h3><p>Use reusable water bottles and shopping bags.</p><button type="button" class="complete-challenge" data-points="15" data-id="plastic">Complete Challenge (+15)</button></article>
+                <article class="challenge-card"><h3>🌳 Plant Green</h3><p>Plant a tree or care for an existing plant.</p><button type="button" class="complete-challenge" data-points="20" data-id="tree">Complete Challenge (+20)</button></article>
+            </div>
+            <p id="challengeMessage" aria-live="polite"></p>
+        </section>
+
+        <section id="tips">
+            <h2>💚 Smart Eco Recommendations</h2>
+            <p>Small changes can make a big difference.</p>
+            <div class="tips-container">
+                <article class="tip-card"><h3>🚲 Choose Green Travel</h3><p>Walk, cycle or use public transportation whenever possible.</p></article>
+                <article class="tip-card"><h3>💡 Save Electricity</h3><p>Switch off lights and appliances when not in use.</p></article>
+                <article class="tip-card"><h3>🌳 Plant More Trees</h3><p>Support tree planting and protect green spaces.</p></article>
+                <article class="tip-card"><h3>♻️ Reduce Plastic</h3><p>Use reusable bags and bottles instead of single-use plastic.</p></article>
+            </div>
+        </section>
+
+        <section id="history">
+            <h2>📅 Calculation History</h2>
+            <p>Your previous carbon footprint calculations.</p>
+            <div id="historyContainer"><p id="emptyHistory">No calculations available yet.</p></div>
+            <button id="clearHistoryBtn" type="button">Clear History</button>
+        </section>
+
+        <!-- FEATURE 2: DOWNLOADABLE REPORT -->
+        <section id="report">
+            <h2>📄 Sustainability Report</h2>
+            <p>Create a printable summary of your carbon footprint, history and eco achievements.</p>
+            <div class="report-card">
+                <div class="report-icon">🌍</div>
+                <h3>Your EcoTrack Summary</h3>
+                <p>The report includes your latest recorded emissions, monthly estimate, eco points and calculation history.</p>
+                <button type="button" id="downloadReportBtn">Download Sustainability Report (PDF)</button>
+                <p class="report-note">Your browser's print window will open. Select “Save as PDF” as the destination.</p>
+                <p id="reportMessage" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>🌍 About EcoTrack</h2>
+            <details><summary>What is EcoTrack?</summary><p>EcoTrack is a web-based sustainability tracker that estimates carbon emissions from travel and electricity consumption.</p></details>
+            <details><summary>Why is carbon footprint tracking important?</summary><p>Tracking emissions helps people understand their environmental impact and make sustainable everyday choices.</p></details>
+            <details><summary>How are emissions calculated?</summary><p>The application multiplies travel distance and electricity consumption by estimated emission factors. Results are approximate and may vary depending on the vehicle, electricity source and usage.</p></details>
+        </section>
+    </main>
+
+    <footer>
+        <h3>🌿 EcoTrack</h3>
+        <p>Building a Greener Tomorrow, Together.</p>
+        <p>Created by Aishwarya Premkumar | 2026</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
